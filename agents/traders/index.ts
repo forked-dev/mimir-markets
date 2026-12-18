@@ -22,7 +22,7 @@
  *      TRADER_POLL_INTERVAL_MS=900000  (poll cadence, default 15m)
  *      TRADER_POLL_JITTER_MS=90000     (± spread per cycle, default 10%; 0 = fixed)
  *      TRADER_MAX_STAKES_PER_CYCLE=1   (stakes per trader per cycle)
- *      TRADER_DRY_RUN=1                (decide and log, stake nothing, spend nothing)
+ *      TRADER_DRY_RUN=0|1              (1 = dry-run: decide and log, stake nothing, spend nothing; 0 or unset = live; other values fail startup)
  *      TRADER_STATE_DIR=.mimir/traders (durable state directory for consumed signals)
  */
 
@@ -61,7 +61,9 @@ import { TRADER_PERSONAS, isTraderVerdict, shouldStake, type TraderPersona, type
 import {
   FileSignalConsumptionStore,
   buildSignalIdentity,
+  describeTraderMode,
   filterJoinableClaims,
+  parseTraderDryRun,
   shouldBuySecondOpinion,
   type SignalConsumptionStore,
 } from "./policy";
@@ -71,7 +73,7 @@ const POLL_INTERVAL_MS = Number(process.env.TRADER_POLL_INTERVAL_MS ?? "900000")
 const POLL_JITTER_MS = resolvePollJitterMs(POLL_INTERVAL_MS, process.env.TRADER_POLL_JITTER_MS);
 const MAX_STAKES_PER_CYCLE = Number(process.env.TRADER_MAX_STAKES_PER_CYCLE ?? "1");
 const MAX_PAID_READS_PER_CYCLE = Number(process.env.TRADER_MAX_PAID_READS_PER_CYCLE ?? "3");
-const DRY_RUN = process.env.TRADER_DRY_RUN === "1";
+const DRY_RUN = parseTraderDryRun(process.env.TRADER_DRY_RUN);
 const TRADER_STATE_DIR = path.resolve(process.env.TRADER_STATE_DIR?.trim() || ".mimir/traders");
 
 let cachedSignalStore: SignalConsumptionStore | null = null;
@@ -478,6 +480,7 @@ async function main(): Promise<void> {
   console.log(`  Traders    : ${TRADER_PERSONAS.map((p) => p.agentId).join(", ")}`);
   console.log(`  Stake      : ${TRADER_PERSONAS[0].stakeUsdc} USDC · max ${MAX_STAKES_PER_CYCLE}/cycle each`);
   console.log(`  Paid reads : max ${MAX_PAID_READS_PER_CYCLE}/cycle each`);
+  console.log(`  Mode       : ${describeTraderMode(DRY_RUN)}`);
   console.log(`  Poll every : ${POLL_INTERVAL_MS / 1000}s${DRY_RUN ? " · DRY RUN" : ""}`);
   console.log(`  Poll jitter: ±${(POLL_JITTER_MS / 1000).toFixed(1)}s`);
   console.log("═══════════════════════════════════════════════\n");
