@@ -1254,7 +1254,9 @@
     "reconnectReady": "Conectado. Los mensajes se envían cuando presionas Enviar.",
     "reconnectUnavailable": "La mensajería no está disponible en este momento. Tu borrador está guardado en este dispositivo y seguirá aquí cuando se reconecte.",
     "reconnectUncertainSend": "No pudimos confirmar si tu último mensaje se entregó. Revisa el hilo antes de volver a enviarlo, para no enviarlo dos veces.",
-    "reconnectUncertainDismiss": "Entendido"
+    "reconnectUncertainDismiss": "Entendido",
+    "clearMyMessagesConfirmTitle": "¿Borrar tus mensajes enviados?",
+    "clearMyMessagesConfirmAction": "Borrar enviados"
   },
   "agentDirectory": {
     "emptyStateTitle": "No se encontraron agentes",
