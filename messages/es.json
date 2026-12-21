@@ -1,9 +1,11 @@
 {
   "liveDeadline": {
-    "phaseOpen": "ABIERTO",
-    "phaseLocked": "BLOQUEADO",
-    "phaseVerifying": "VERIFICANDO",
-    "phaseSettled": "LIQUIDADO"
+    "phase": {
+      "open": "ABIERTO",
+      "locked": "BLOQUEADO",
+      "verifying": "VERIFICANDO",
+      "proven": "LIQUIDADO"
+    }
   },
   "metadata": {
     "title": "Mimir Markets",
@@ -31,7 +33,8 @@
     "refresh": "Actualizar",
     "refreshing": "Actualizando",
     "sourceIndex": "caché indexada",
-    "sourceContract": "lectura on-chain"
+    "sourceContract": "lectura on-chain",
+    "dismiss": "Descartar"
   },
   "header": {
     "challenge": "+ Desafiar",
@@ -1150,7 +1153,8 @@
     "signingOperationSignTransaction": "firma de transacción",
     "signingOperationSignAuthEntry": "firma de autorización",
     "signingOperationSignMessage": "firma de mensaje",
-    "signingOperationEnableTrustline": "configuración de trustline de USDC"
+    "signingOperationEnableTrustline": "configuración de trustline de USDC",
+    "trustlineTransportUnavailable": "Transporte de billetera no disponible. Verifica que tu extensión de billetera esté activa."
   },
   "fees": {
     "loadFailed": "No se pudo leer la tabla de comisiones desde la red.",
