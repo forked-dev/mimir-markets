@@ -905,6 +905,7 @@ Mimir exposes a public, unauthenticated, privacy-safe operational status endpoin
 - **Chain-first accounting:** Soroban contracts and Stellar ledgers are authoritative for all funds and settlements. The Postgres database is an idempotent read-index projection.
 - **Fail-closed posture:** Missing database configuration, missing contract StrKeys in release mode, or unpinned/corrupted artifact digests elevate the status to `critical` and return HTTP 503, preventing silent bypass of money or deployment controls.
 - **Invariant protection:** In accordance with non-custodial principles, withdrawals (`withdraw`) and audit/read paths (`read_markets`, `read_reasoning`) are strictly non-pausable (`invariant_never_pausable`) under all conditions, even if `MIMIR_PAUSE_ALL=1` or `MIMIR_PAUSE_WITHDRAW=1` is set.
+- **Cached agent balance probes:** `/api/health` serves agent USDC balances from a short-lived in-memory cache (`AGENT_BALANCE_CACHE_TTL_MS = 30s`) so unauthenticated polls do not hit Horizon on every request. The age of each reading is exposed in `measurements.agentBalanceAgesSec`, and if Horizon refreshes fail past the documented staleness bound (`AGENT_BALANCE_MAX_AGE_MS = 300s`), the reported balance falls back to `null` (triggering a critical alarm) while keeping the stale age visible.
 - **Privacy safety:** Zero secrets (`S…` seeds, database passwords, API tokens, user PII) are ever returned.
 - **Clean checkout verification:** Verifiable offline or in CI from a fresh clone without environment secrets:
 
